@@ -1,0 +1,3 @@
+Index	Param	Default
+1	&E	AREG
+2	&O	DREG

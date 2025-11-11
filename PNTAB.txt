@@ -1,0 +1,10 @@
+PNTAB for Macro ONE:
+1	&O
+2	&N
+3	&E
+
+PNTAB for Macro TWO:
+1	&T
+2	&W
+3	&O
+
