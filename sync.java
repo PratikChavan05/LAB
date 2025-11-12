@@ -17,6 +17,9 @@ public class sync
             Thread P = new Thread(() -> {
                 try {
                     for (int i = 1; i <= count; i++) {
+                        if(empty.availablePermits()==0){
+                            System.out.println("Producer waiting");
+                        }
                         empty.acquire(); // wait for empty slot
                         mutex.acquire(); // lock buffer access
 

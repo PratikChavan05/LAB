@@ -55,12 +55,13 @@ def pass2():
 
                 # Handle register
                 if "(RG" in part2:
-                    reg = part2[3:4]
+                    reg = part2[4:5]
                     print(reg)
 
                 # Handle symbol/literal/address
                 if "(S," in part3:
                     idx = int(part3[3:-1])
+                    
                     if idx in symtab:
                         addr = str(symtab[idx][1])
                 elif "(L," in part3:
@@ -76,12 +77,14 @@ def pass2():
             elif "(DL," in part1:
                 if part1 == "(DL,01)":  # DC
                     value = part2.strip("()C,")
+                    print(f"value is : {value}")
                     out.write(f"{loc}\t00\t0\t{value}\n")
                 else:  # DS
                     out.write(f"{loc}\t--\t--\t--\n")
 
             # Assembler Directives (AD)
             elif "(AD," in part1:
+                print(parts)
                 # START, END, LTORG, etc — no machine code
                 continue
 

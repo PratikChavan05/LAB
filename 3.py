@@ -40,12 +40,14 @@ def process_macros(lines):
         if line.upper() == "MACRO":
             # --- Macro header line ---
             header = trim(lines[i + 1])
+            # print(header)
             i += 2
 
             # Split header: e.g.  INCR &A,&B=5
             parts = header.split(maxsplit=1)
             name = parts[0]
             params = split_commas(parts[1]) if len(parts) > 1 else []
+            # print(params)
 
             PNTAB = {}
             PNTAB_order = []
@@ -58,9 +60,11 @@ def process_macros(lines):
             for p in params:
                 if '=' in p:  # keyword param
                     pname, defval = [trim(x) for x in p.split('=', 1)]
+
                     KP += 1
                     KPDTAB.append(KPDTABEntry(pname, defval))
                     kp_entries.append((pname, defval))
+                    # print(kp_entries)
                 else:
                     pname = trim(p)
                     PP += 1
@@ -89,6 +93,7 @@ def process_macros(lines):
 
                 # Replace parameters by (P, index)
                 op_parts = body_line.split(maxsplit=1)
+                print(op_parts)
                 op = op_parts[0]
                 operands = split_commas(op_parts[1]) if len(op_parts) > 1 else []
                 replaced = []
@@ -123,7 +128,7 @@ def write_outputs(MNT, KPDTAB, MDT, PNTABs, EXPANDED):
 
     with open("PNTAB.txt", "w") as f:
         for idx, ptab in enumerate(PNTABs):
-            f.write(f"PNTAB for Macro {MNT[idx].name}:\n")
+            f.write(f"PNTAB\n")
             for j, pname in enumerate(ptab, start=1):
                 f.write(f"{j}\t{pname}\n")
             f.write("\n")
